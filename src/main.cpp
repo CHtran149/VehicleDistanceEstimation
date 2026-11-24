@@ -4,6 +4,7 @@
 #include "detection.hpp"
 #include "detection_queue.hpp"
 #include "yolo_worker.hpp"
+#include "fps_counter.hpp"
 
 #include <iostream>
 #include <atomic>
@@ -51,17 +52,29 @@ int main()
 
     yolo_worker.start();
 
+    FPSCounter fps_counter;
+
+    uint64_t result_count = 0;
+
     while(g_running)
     {
         DetectionResult result =
             detection_queue.pop();
 
-        if(
-            !g_running &&
-            result.frame.empty()
-        )
+        if(result.frame.empty())
         {
-            break;
+            continue;
+        }
+
+        fps_counter.update();
+        result_count++;
+
+        if(result_count % 30 == 0)
+        {
+            std::cout
+                << "\n[FPS] "
+                << fps_counter.getFPS()
+                << std::endl;
         }
 
         for(const auto& det : result.detections)

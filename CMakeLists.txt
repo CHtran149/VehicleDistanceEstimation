@@ -79,6 +79,16 @@ add_executable(
     src/distance_estimator.cpp
 )
 
+add_executable(
+    test_fps
+
+    src/test_fps.cpp
+
+    src/yolo_detector.cpp
+    src/depth_estimator.cpp
+    src/distance_estimator.cpp
+)
+
 target_link_libraries(
     VehicleDistanceEstimation
 
@@ -124,6 +134,14 @@ target_link_libraries(
     ${ONNXRUNTIME_ROOT}/lib/libonnxruntime.so
 )
 
+target_link_libraries(
+    test_fps
+
+    ${OpenCV_LIBS}
+
+    ${ONNXRUNTIME_ROOT}/lib/libonnxruntime.so
+)
+
 target_include_directories(
     test_onnxruntime
     PRIVATE
@@ -165,6 +183,15 @@ target_include_directories(
 
 target_include_directories(
     test_yolo_midas_image
+    PRIVATE
+
+    include
+
+    ${ONNXRUNTIME_ROOT}/include
+)
+
+target_include_directories(
+    test_fps
     PRIVATE
 
     include

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 
 class FPSCounter
 {
@@ -13,8 +14,10 @@ public:
 private:
 
     std::chrono::steady_clock::time_point
-        lastTime =
-            std::chrono::steady_clock::now();
+        last_time_ =
+        std::chrono::steady_clock::now();
 
-    double fps = 0;
+    uint64_t frame_count_ = 0;
+
+    double fps_ = 0.0;
 };

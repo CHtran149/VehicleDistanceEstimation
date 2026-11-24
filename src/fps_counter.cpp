@@ -2,20 +2,30 @@
 
 void FPSCounter::update()
 {
+    frame_count_++;
+
     auto now =
         std::chrono::steady_clock::now();
 
-    double dt =
+    double elapsed =
         std::chrono::duration<double>(
-            now - lastTime
+            now - last_time_
         ).count();
 
-    fps = 1.0 / dt;
+    if(elapsed >= 1.0)
+    {
+        fps_ =
+            static_cast<double>(
+                frame_count_
+            ) / elapsed;
 
-    lastTime = now;
+        frame_count_ = 0;
+
+        last_time_ = now;
+    }
 }
 
 double FPSCounter::getFPS() const
 {
-    return fps;
+    return fps_;
 }
