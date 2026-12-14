@@ -3,7 +3,8 @@
 FrameQueue::FrameQueue(
     size_t max_size
 )
-    : max_size_(max_size)
+    : max_size_(max_size),
+    stopped_(false)
 {
 }
 
